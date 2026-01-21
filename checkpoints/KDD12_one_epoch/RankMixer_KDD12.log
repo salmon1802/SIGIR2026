@@ -1,0 +1,116 @@
+2025-10-06 00:04:15,413 P3085723 INFO FuxiCTR version: 2.3.9
+2025-10-06 00:04:15,413 P3085723 INFO Params: {
+    "batch_size": "10000",
+    "data_format": "csv",
+    "data_root": "./data/",
+    "dataset_id": "KDD12_one_epoch",
+    "debug_mode": "False",
+    "early_stop_patience": "2",
+    "embedding_dim": "2",
+    "embedding_regularizer": "0",
+    "epochs": "1",
+    "eval_steps": "None",
+    "expansion_factor": "4",
+    "feature_cols": "[{'active': True, 'dtype': 'float', 'name': ['Depth', 'Position', 'Impression'], 'preprocess': 'convert_to_bucket', 'type': 'categorical'}, {'active': True, 'dtype': 'float', 'name': ['DisplayURL', 'AdID', 'AdvertiserID', 'QueryID', 'KeywordID', 'TitleID', 'DescriptionID', 'UserID', 'Gender', 'Age'], 'type': 'categorical'}]",
+    "feature_config": "None",
+    "feature_specs": "None",
+    "gpu": "0",
+    "group_id": "None",
+    "label_col": "{'dtype': 'float', 'name': 'Click'}",
+    "learning_rate": "0.0005",
+    "loss": "binary_crossentropy",
+    "metrics": "['logloss', 'AUC']",
+    "min_categr_count": "10",
+    "model": "RankMixerV1",
+    "model_id": "RankMixer_KDD12",
+    "model_root": "./checkpoints/",
+    "monitor": "{'AUC': 1, 'logloss': 0}",
+    "monitor_mode": "max",
+    "net_dropout": "0",
+    "net_regularizer": "0",
+    "num_experts": "4",
+    "num_layers": "3",
+    "num_workers": "8",
+    "pickle_feature_encoder": "True",
+    "save_best_only": "True",
+    "seed": "2025",
+    "shuffle": "True",
+    "task": "binary_classification",
+    "test_data": "./data/KDD12/test.csv",
+    "train_data": "./data/KDD12/train.csv",
+    "use_features": "None",
+    "valid_data": "./data/KDD12/valid.csv",
+    "verbose": "1"
+}
+2025-10-06 00:04:15,414 P3085723 INFO Set up feature processor...
+2025-10-06 00:04:15,414 P3085723 WARNING Skip rebuilding ./data/KDD12_one_epoch/feature_map.json. Please delete it manually if rebuilding is required.
+2025-10-06 00:04:15,414 P3085723 INFO Load feature_map from json: ./data/KDD12_one_epoch/feature_map.json
+2025-10-06 00:04:15,414 P3085723 INFO Set column index...
+2025-10-06 00:04:15,414 P3085723 INFO Feature specs: {
+    "AdID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 280098}",
+    "AdvertiserID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 14417}",
+    "Age": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 9}",
+    "Depth": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 4}",
+    "DescriptionID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 614456}",
+    "DisplayURL": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 22592}",
+    "Gender": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 5}",
+    "Impression": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 91}",
+    "KeywordID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 358327}",
+    "Position": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 4}",
+    "QueryID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 997506}",
+    "TitleID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 762416}",
+    "UserID": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1618171}"
+}
+2025-10-06 00:04:25,885 P3085723 INFO Total number of parameters: 122238819.
+2025-10-06 00:04:25,885 P3085723 INFO Total number of network parameters: 868323.
+2025-10-06 00:04:25,885 P3085723 INFO Total number of embedding parameters: 121370496.
+2025-10-06 00:04:25,885 P3085723 INFO Loading datasets...
+2025-10-06 00:04:53,505 P3085723 INFO Train samples: total/113096830, blocks/1
+2025-10-06 00:04:56,535 P3085723 INFO Validation samples: total/14137104, blocks/1
+2025-10-06 00:04:56,535 P3085723 INFO Loading train and validation data done.
+2025-10-06 00:04:56,535 P3085723 INFO Start training: 11310 batches/epoch
+2025-10-06 00:04:56,535 P3085723 INFO ************ Epoch=1 start ************
+2025-10-06 00:16:36,926 P3085723 INFO Train loss: 0.152270
+2025-10-06 00:16:36,926 P3085723 INFO Evaluation @epoch 1 - batch 11310: 
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::embedding encountered 13 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:16:37,745 P3085723 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:17:14,182 P3085723 INFO [Metrics] AUC: 0.811898 - logloss: 0.149288
+2025-10-06 00:17:14,183 P3085723 INFO [Perf] FLOPs/Batch: 8.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:17:14,183 P3085723 INFO [Perf] Throughput: 652973.32 samples/s on device=cuda:0
+2025-10-06 00:17:14,184 P3085723 INFO Save best model: monitor(max)=0.811898
+2025-10-06 00:17:15,023 P3085723 INFO ************ Epoch=1 end ************
+2025-10-06 00:17:15,023 P3085723 INFO Training finished.
+2025-10-06 00:17:15,023 P3085723 INFO Load best model: /mnt/public_wd/lhh/code_wd/QNN_beta/checkpoints/KDD12_one_epoch/RankMixer_KDD12.model
+2025-10-06 00:17:15,291 P3085723 INFO ****** Validation evaluation ******
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::embedding encountered 13 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:17:15,503 P3085723 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:17:51,054 P3085723 INFO [Metrics] logloss: 0.149288 - AUC: 0.811898
+2025-10-06 00:17:51,054 P3085723 INFO [Perf] FLOPs/Batch: 8.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:17:51,054 P3085723 INFO [Perf] Throughput: 664688.36 samples/s on device=cuda:0
+2025-10-06 00:17:51,319 P3085723 INFO ******** Test evaluation ********
+2025-10-06 00:17:51,320 P3085723 INFO Loading datasets...
+2025-10-06 00:17:53,878 P3085723 INFO Test samples: total/14137104, blocks/1
+2025-10-06 00:17:53,878 P3085723 INFO Loading test data done.
+2025-10-06 00:17:54,838 P3085723 WARNING Unsupported operator aten::embedding encountered 13 time(s)
+2025-10-06 00:17:54,838 P3085723 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:17:54,838 P3085723 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:17:54,838 P3085723 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:17:54,838 P3085723 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:17:54,839 P3085723 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:17:54,839 P3085723 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:17:54,839 P3085723 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:18:31,966 P3085723 INFO [Metrics] logloss: 0.149074 - AUC: 0.812172
+2025-10-06 00:18:31,967 P3085723 INFO [Perf] FLOPs/Batch: 8.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:18:31,967 P3085723 INFO [Perf] Throughput: 640937.30 samples/s on device=cuda:0

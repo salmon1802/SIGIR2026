@@ -1,0 +1,142 @@
+2025-10-06 00:04:15,493 P3085721 INFO FuxiCTR version: 2.3.9
+2025-10-06 00:04:15,493 P3085721 INFO Params: {
+    "batch_size": "10000",
+    "data_format": "csv",
+    "data_root": "./data/",
+    "dataset_id": "Criteo_x4_one_epoch",
+    "debug_mode": "False",
+    "early_stop_patience": "2",
+    "embedding_dim": "1",
+    "embedding_regularizer": "0",
+    "epochs": "1",
+    "eval_steps": "None",
+    "expansion_factor": "4",
+    "feature_cols": "[{'active': True, 'dtype': 'float', 'fill_na': 0, 'na_value': 0, 'name': ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8', 'I9', 'I10', 'I11', 'I12', 'I13'], 'preprocess': 'convert_to_bucket', 'type': 'categorical'}, {'active': True, 'dtype': 'str', 'fill_na': '', 'na_value': '', 'name': ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21', 'C22', 'C23', 'C24', 'C25', 'C26'], 'type': 'categorical'}]",
+    "feature_config": "None",
+    "feature_specs": "None",
+    "gpu": "0",
+    "group_id": "None",
+    "label_col": "{'dtype': 'float', 'name': 'Label'}",
+    "learning_rate": "0.0005",
+    "loss": "binary_crossentropy",
+    "metrics": "['logloss', 'AUC']",
+    "min_categr_count": "2",
+    "model": "RankMixerV1",
+    "model_id": "RankMixer_Criteo",
+    "model_root": "./checkpoints/",
+    "monitor": "{'AUC': 1, 'logloss': 0}",
+    "monitor_mode": "max",
+    "net_dropout": "0",
+    "net_regularizer": "0",
+    "num_experts": "4",
+    "num_layers": "3",
+    "num_workers": "8",
+    "pickle_feature_encoder": "True",
+    "save_best_only": "True",
+    "seed": "2025",
+    "shuffle": "True",
+    "task": "binary_classification",
+    "test_data": "./data/Criteo_x4/test.csv",
+    "train_data": "./data/Criteo_x4/train.csv",
+    "use_features": "None",
+    "valid_data": "./data/Criteo_x4/valid.csv",
+    "verbose": "1"
+}
+2025-10-06 00:04:15,494 P3085721 INFO Set up feature processor...
+2025-10-06 00:04:15,494 P3085721 WARNING Skip rebuilding ./data/Criteo_x4_one_epoch/feature_map.json. Please delete it manually if rebuilding is required.
+2025-10-06 00:04:15,494 P3085721 INFO Load feature_map from json: ./data/Criteo_x4_one_epoch/feature_map.json
+2025-10-06 00:04:15,494 P3085721 INFO Set column index...
+2025-10-06 00:04:15,495 P3085721 INFO Feature specs: {
+    "C1": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1462}",
+    "C10": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 70515}",
+    "C11": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 5518}",
+    "C12": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1224133}",
+    "C13": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 3194}",
+    "C14": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 29}",
+    "C15": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 13601}",
+    "C16": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1004794}",
+    "C17": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 12}",
+    "C18": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 5231}",
+    "C19": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 2145}",
+    "C2": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 564}",
+    "C20": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 5}",
+    "C21": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1162913}",
+    "C22": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 19}",
+    "C23": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 17}",
+    "C24": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 141673}",
+    "C25": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 102}",
+    "C26": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 92086}",
+    "C3": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 1244769}",
+    "C4": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 562023}",
+    "C5": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 307}",
+    "C6": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 23}",
+    "C7": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 12369}",
+    "C8": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 635}",
+    "C9": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 5}",
+    "I1": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 54}",
+    "I10": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 7}",
+    "I11": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 27}",
+    "I12": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 48}",
+    "I13": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 77}",
+    "I2": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 105}",
+    "I3": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 124}",
+    "I4": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 46}",
+    "I5": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 221}",
+    "I6": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 134}",
+    "I7": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 91}",
+    "I8": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 77}",
+    "I9": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 97}"
+}
+2025-10-06 00:04:27,426 P3085721 INFO Total number of parameters: 222225472.
+2025-10-06 00:04:27,427 P3085721 INFO Total number of network parameters: 5804644.
+2025-10-06 00:04:27,427 P3085721 INFO Total number of embedding parameters: 216420828.
+2025-10-06 00:04:27,427 P3085721 INFO Loading datasets...
+2025-10-06 00:04:54,152 P3085721 INFO Train samples: total/36672493, blocks/1
+2025-10-06 00:04:57,257 P3085721 INFO Validation samples: total/4584062, blocks/1
+2025-10-06 00:04:57,257 P3085721 INFO Loading train and validation data done.
+2025-10-06 00:04:57,257 P3085721 INFO Start training: 3668 batches/epoch
+2025-10-06 00:04:57,257 P3085721 INFO ************ Epoch=1 start ************
+2025-10-06 00:18:43,633 P3085721 INFO Train loss: 0.447496
+2025-10-06 00:18:43,633 P3085721 INFO Evaluation @epoch 1 - batch 3668: 
+2025-10-06 00:18:44,581 P3085721 WARNING Unsupported operator aten::embedding encountered 39 time(s)
+2025-10-06 00:18:44,581 P3085721 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:18:44,582 P3085721 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:19:14,787 P3085721 INFO [Metrics] AUC: 0.809717 - logloss: 0.444688
+2025-10-06 00:19:14,787 P3085721 INFO [Perf] FLOPs/Batch: 57.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:19:14,787 P3085721 INFO [Perf] Throughput: 181890.97 samples/s on device=cuda:0
+2025-10-06 00:19:14,790 P3085721 INFO Save best model: monitor(max)=0.809717
+2025-10-06 00:19:16,343 P3085721 INFO ************ Epoch=1 end ************
+2025-10-06 00:19:16,344 P3085721 INFO Training finished.
+2025-10-06 00:19:16,344 P3085721 INFO Load best model: /mnt/public_wd/lhh/code_wd/QNN_beta/checkpoints/Criteo_x4_one_epoch/RankMixer_Criteo.model
+2025-10-06 00:19:16,869 P3085721 INFO ****** Validation evaluation ******
+2025-10-06 00:19:17,231 P3085721 WARNING Unsupported operator aten::embedding encountered 39 time(s)
+2025-10-06 00:19:17,231 P3085721 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:19:17,231 P3085721 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:19:17,232 P3085721 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:19:17,232 P3085721 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:19:17,232 P3085721 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:19:17,232 P3085721 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:19:17,232 P3085721 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:19:47,038 P3085721 INFO [Metrics] logloss: 0.444688 - AUC: 0.809717
+2025-10-06 00:19:47,038 P3085721 INFO [Perf] FLOPs/Batch: 57.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:19:47,038 P3085721 INFO [Perf] Throughput: 183810.40 samples/s on device=cuda:0
+2025-10-06 00:19:47,342 P3085721 INFO ******** Test evaluation ********
+2025-10-06 00:19:47,342 P3085721 INFO Loading datasets...
+2025-10-06 00:19:50,482 P3085721 INFO Test samples: total/4584062, blocks/1
+2025-10-06 00:19:50,482 P3085721 INFO Loading test data done.
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::embedding encountered 39 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::tensor_split encountered 3 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::add encountered 12 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::gelu encountered 3 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::mul encountered 3 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::sum encountered 3 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::mean encountered 1 time(s)
+2025-10-06 00:19:51,757 P3085721 WARNING Unsupported operator aten::sigmoid encountered 1 time(s)
+2025-10-06 00:20:21,279 P3085721 INFO [Metrics] logloss: 0.444295 - AUC: 0.810220
+2025-10-06 00:20:21,279 P3085721 INFO [Perf] FLOPs/Batch: 57.58 GFLOPs (batch_size=10000, via fvcore)
+2025-10-06 00:20:21,279 P3085721 INFO [Perf] Throughput: 185751.82 samples/s on device=cuda:0

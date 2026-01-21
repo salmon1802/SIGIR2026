@@ -1,0 +1,101 @@
+2025-10-01 02:31:20,581 P2314557 INFO FuxiCTR version: 2.3.9
+2025-10-01 02:31:20,582 P2314557 INFO Params: {
+    "batch_size": "10000",
+    "data_format": "csv",
+    "data_root": "./data/",
+    "dataset_id": "Avazu_x4_one_epoch",
+    "debug_mode": "False",
+    "early_stop_patience": "2",
+    "embedding_dim": "24",
+    "embedding_regularizer": "0",
+    "epochs": "1",
+    "eval_steps": "None",
+    "feature_cols": "[{'active': False, 'dtype': 'str', 'name': 'id', 'type': 'categorical'}, {'active': True, 'dtype': 'str', 'name': 'hour', 'preprocess': 'convert_hour', 'type': 'categorical'}, {'active': True, 'dtype': 'str', 'name': ['C1', 'banner_pos', 'site_id', 'site_domain', 'site_category', 'app_id', 'app_domain', 'app_category', 'device_id', 'device_ip', 'device_model', 'device_type', 'device_conn_type', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21'], 'type': 'categorical'}, {'active': True, 'dtype': 'str', 'name': 'weekday', 'preprocess': 'convert_weekday', 'type': 'categorical'}, {'active': True, 'dtype': 'str', 'name': 'weekend', 'preprocess': 'convert_weekend', 'type': 'categorical'}]",
+    "feature_config": "None",
+    "feature_specs": "None",
+    "gpu": "0",
+    "group_id": "None",
+    "label_col": "{'dtype': 'float', 'name': 'click'}",
+    "learning_rate": "0.001",
+    "loss": "binary_crossentropy",
+    "metrics": "['logloss', 'AUC']",
+    "min_categr_count": "1",
+    "model": "DLRM",
+    "model_id": "DLRM_Avazu",
+    "model_root": "./checkpoints/",
+    "monitor": "{'AUC': 1, 'logloss': 0}",
+    "monitor_mode": "max",
+    "net_dropout": "0",
+    "net_regularizer": "0",
+    "num_workers": "8",
+    "pickle_feature_encoder": "True",
+    "save_best_only": "True",
+    "seed": "2025",
+    "shuffle": "True",
+    "task": "binary_classification",
+    "test_data": "./data/Avazu_x4/test.csv",
+    "top_mlp_units": "[400, 400]",
+    "train_data": "./data/Avazu_x4/train.csv",
+    "use_features": "None",
+    "valid_data": "./data/Avazu_x4/valid.csv",
+    "verbose": "1"
+}
+2025-10-01 02:31:20,582 P2314557 INFO Set up feature processor...
+2025-10-01 02:31:20,582 P2314557 WARNING Skip rebuilding ./data/Avazu_x4_one_epoch/feature_map.json. Please delete it manually if rebuilding is required.
+2025-10-01 02:31:20,582 P2314557 INFO Load feature_map from json: ./data/Avazu_x4_one_epoch/feature_map.json
+2025-10-01 02:31:20,583 P2314557 INFO Set column index...
+2025-10-01 02:31:20,583 P2314557 INFO Feature specs: {
+    "C1": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 9}",
+    "C14": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 2612}",
+    "C15": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 10}",
+    "C16": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 11}",
+    "C17": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 436}",
+    "C18": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 6}",
+    "C19": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 70}",
+    "C20": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 174}",
+    "C21": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 62}",
+    "app_category": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 37}",
+    "app_domain": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 528}",
+    "app_id": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 8219}",
+    "banner_pos": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 9}",
+    "device_conn_type": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 6}",
+    "device_id": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 2329636}",
+    "device_ip": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 6011541}",
+    "device_model": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 8068}",
+    "device_type": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 7}",
+    "hour": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 26}",
+    "site_category": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 27}",
+    "site_domain": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 7308}",
+    "site_id": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 4624}",
+    "weekday": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 9}",
+    "weekend": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 4}"
+}
+2025-10-01 02:31:33,201 P2314557 INFO Total number of parameters: 201354137.
+2025-10-01 02:31:33,202 P2314557 INFO Total number of network parameters: 391601.
+2025-10-01 02:31:33,202 P2314557 INFO Total number of embedding parameters: 200962536.
+2025-10-01 02:31:33,202 P2314557 INFO Loading datasets...
+2025-10-01 02:31:48,253 P2314557 INFO Train samples: total/32343172, blocks/1
+2025-10-01 02:31:50,038 P2314557 INFO Validation samples: total/4042897, blocks/1
+2025-10-01 02:31:50,038 P2314557 INFO Loading train and validation data done.
+2025-10-01 02:31:50,038 P2314557 INFO Start training: 3235 batches/epoch
+2025-10-01 02:31:50,038 P2314557 INFO ************ Epoch=1 start ************
+2025-10-01 02:34:11,761 P2314557 INFO Train loss: 0.384834
+2025-10-01 02:34:11,762 P2314557 INFO Evaluation @epoch 1 - batch 3235: 
+2025-10-01 02:34:30,158 P2314557 INFO [Metrics] AUC: 0.787075 - logloss: 0.376117
+2025-10-01 02:34:30,159 P2314557 INFO [Perf] FLOPs/Batch: 7.82 GFLOPs (batch_size=10000, via torch.profiler)
+2025-10-01 02:34:30,159 P2314557 INFO [Perf] Throughput: 1166689.76 samples/s on device=cuda:0
+2025-10-01 02:34:30,159 P2314557 INFO Save best model: monitor(max)=0.787075
+2025-10-01 02:34:31,897 P2314557 INFO ************ Epoch=1 end ************
+2025-10-01 02:34:31,898 P2314557 INFO Training finished.
+2025-10-01 02:34:31,898 P2314557 INFO Load best model: /mnt/public_wd/lhh/code_wd/QNN_beta/checkpoints/Avazu_x4_one_epoch/DLRM_Avazu.model
+2025-10-01 02:34:32,338 P2314557 INFO ****** Validation evaluation ******
+2025-10-01 02:34:47,467 P2314557 INFO [Metrics] logloss: 0.376117 - AUC: 0.787075
+2025-10-01 02:34:47,468 P2314557 INFO [Perf] FLOPs/Batch: 7.82 GFLOPs (batch_size=10000, via torch.profiler)
+2025-10-01 02:34:47,468 P2314557 INFO [Perf] Throughput: 1181362.77 samples/s on device=cuda:0
+2025-10-01 02:34:47,728 P2314557 INFO ******** Test evaluation ********
+2025-10-01 02:34:47,728 P2314557 INFO Loading datasets...
+2025-10-01 02:34:49,278 P2314557 INFO Test samples: total/4042898, blocks/1
+2025-10-01 02:34:49,279 P2314557 INFO Loading test data done.
+2025-10-01 02:35:05,956 P2314557 INFO [Metrics] logloss: 0.376024 - AUC: 0.787311
+2025-10-01 02:35:05,956 P2314557 INFO [Perf] FLOPs/Batch: 7.82 GFLOPs (batch_size=10000, via torch.profiler)
+2025-10-01 02:35:05,956 P2314557 INFO [Perf] Throughput: 1189528.33 samples/s on device=cuda:0

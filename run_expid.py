@@ -20,13 +20,13 @@ import os
 os.chdir(os.path.dirname(os.path.realpath(__file__)))
 import sys
 import logging
+from importlib import import_module
 from datetime import datetime
 from fuxictr.utils import load_config, set_logger, print_to_json, print_to_list
 from fuxictr.features import FeatureMap
 from fuxictr.pytorch.torch_utils import seed_everything
 from fuxictr.pytorch.dataloaders import RankDataLoader
 from fuxictr.preprocess import FeatureProcessor, build_dataset
-from fuxictr.datasets.criteo import CustomizedFeatureProcessor
 import src as model_zoo
 import gc, torch
 import argparse
@@ -34,6 +34,18 @@ import os
 from pathlib import Path
 import os
 os.environ['CUDA_LAUNCH_BLOCKING'] = "1"
+
+
+def get_feature_processor_class(dataset_id):
+    """Load the dataset-specific feature processor from its dataset id.
+
+    Dataset ids use the form ``<dataset>_<variant>``, e.g.
+    ``Avazu_x4_one_epoch``.  Each dataset module supplies preprocessing
+    functions referenced by its configuration.
+    """
+    dataset_name = dataset_id.split("_", 1)[0].lower()
+    module = import_module(f"fuxictr.datasets.{dataset_name}")
+    return module.CustomizedFeatureProcessor
 
 def delete_model_files(model_dir, model_name):
     model_file = os.path.join(model_dir, model_name + '.model')
@@ -59,7 +71,8 @@ if __name__ == '__main__':
     feature_map_json = os.path.join(data_dir, "feature_map.json")
     if params["data_format"] == "csv":
         # Build feature_map and transform h5 data
-        feature_encoder = CustomizedFeatureProcessor(**params)
+        feature_processor_class = get_feature_processor_class(params["dataset_id"])
+        feature_encoder = feature_processor_class(**params)
         params["train_data"], params["valid_data"], params["test_data"] = \
             build_dataset(feature_encoder, **params)
     feature_map = FeatureMap(params['dataset_id'], data_dir)
